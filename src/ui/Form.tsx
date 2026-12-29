@@ -34,6 +34,7 @@ export function InputRow({ theme, label, first, multiline, style, ...rest }: Tex
         <Text style={[type.small, { color: theme.inkSoft }]}>{label}</Text>
         <TextInput
           multiline
+          scrollEnabled={false}
           placeholderTextColor={theme.inkFaint}
           selectionColor={theme.accent}
           accessibilityLabel={label}
