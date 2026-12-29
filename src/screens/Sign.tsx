@@ -64,7 +64,7 @@ export function SignHere({ docId, onBack }: { docId: string; onBack: () => void 
   return (
     <View style={{ flex: 1 }}>
       <TopBar theme={theme} title="Sign here" onBack={onBack} closeGlyph="close" />
-      <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled" scrollEnabled={false}>
+      <ScrollView automaticallyAdjustKeyboardInsets contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled" scrollEnabled={false}>
         <View>
           <Text style={[type.small, { color: theme.inkSoft }]}>
             {TYPE_LABEL[doc.type]} {doc.number}

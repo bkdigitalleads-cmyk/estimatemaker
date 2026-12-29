@@ -35,7 +35,7 @@ export default function Business({ onBack }: { onBack: () => void }) {
   return (
     <View style={{ flex: 1 }}>
       <TopBar theme={theme} title="Your business" onBack={onBack} />
-      <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
+      <ScrollView automaticallyAdjustKeyboardInsets contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
         <Text style={[type.body, { color: theme.inkSoft }]}>Printed at the top of every estimate, quote, invoice and receipt.</Text>
         <View style={styles.logoRow}>
           <View style={[styles.logoBox, { backgroundColor: theme.sheet, borderColor: theme.edge }]}>

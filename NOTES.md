@@ -2,6 +2,15 @@
 
 Newest first. One entry per commit: date, version/build, what changed and why, and how it was checked.
 
+- 2026-12-28: 1.0.1 build 4 (branch claude/keyboard-and-trial-wait, pull request, NOT merged). Two fixes from the simulator sweep. The fixes were made and tried in the iPhone simulator on Dec 26 and 27 (scratch copies on Brian's Mac, the patches in ~/AppSim/shots) and are applied here unchanged.
+  - Keyboard: on Business details, the document editor and the client's signing page the keyboard covered the box being typed in (notes, terms, the signer's name). Each page's ScrollView now has `automaticallyAdjustKeyboardInsets`, and the tall text boxes (src/ui/Form.tsx) no longer scroll inside themselves, so the page follows the line being typed. Seen fixed in the simulator on all three pages.
+  - Intro and upgrade screen: the wait for the App Store's answer about the free trial had no time limit, so a first launch could sit on a spinner. `withTrialWait` (src/trial.ts) gives up after 5 seconds and carries on as when no trial is on offer; used by Welcome.tsx and Paywall.tsx. This one was applied without a simulator run for this app (the same change was run in eight other apps).
+  - app.json and package.json: version 1.0.0 to 1.0.1, build 3 to 4. Live is 1.0 (3).
+  - This build is to be made on Brian's Mac, not in Expo's cloud: `eas build --platform ios --local` with Xcode 26.6, from a fresh clone of this branch, then `eas submit`. When the pull request is merged after that, the merge commit message must carry `[eas skip]`, or the EAS workflow builds the same number a second time and the upload fails.
+  - The extra App Store listings for this version are entered in App Store Connect, not here (claude/keyword-review-dec28.md in the project).
+  - Noticed, not changed: CLAUDE.md still says the app is not in the store (it has been live since Dec 6). The next-number box turns 5 into 15 when typed over (from the sweep, not fixed).
+  - Checked: npx tsc --noEmit clean; npm test passes, with tests/wiring.test.mjs new (the trial wait and the keyboard settings).
+
 - 2026-11-19: 1.0.0 build 3, first-run fixes from the TestFlight test of build 2 (branch claude/estimate-first-run-fixes).
   - The first-estimate preview and the paywall's small page no longer print the sample signature on the person's own estimate: they show the owner signature only if one was saved (src/lineHelp.ts `previewSignature`; Showcase's PageWindow now takes the signature from its caller, and only the sample pages pass the sample one).
   - Line editor: a one-line hint that Quantity is the number and Unit the word after it; one-tap units hr, job, pc, day, ft, each beside the free text Unit field; a red note when Unit contains a number; and the line as it will read (for example "2 hr × $75.00") above the amount and Done, so "1 2 hr" is visible before it is saved.
